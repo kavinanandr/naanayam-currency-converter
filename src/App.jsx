@@ -3,7 +3,7 @@ import InputBox from "./components/InputBox";
 
 function App() {
   const [amount, setAmount] = useState(0);
-  const [convertedAmount, setConvertedAmout] = useState(0);
+  const [convertedAmount, setConvertedAmount] = useState(0);
   const [sourceCurrency, setSourceCurrency] = useState("eur");
   const [destinationCurrency, setDestinationCurrency] = useState("inr");
   const [currencyOptions, setCurrencyOptions] = useState([]);
@@ -21,7 +21,7 @@ function App() {
   console.log(currencyOptions);
 
   return (
-    <>
+    <form className="m-4 max-w-11/12 text-lg">
       <InputBox
         label={"From"}
         isInputDisabled={false}
@@ -30,6 +30,7 @@ function App() {
         selectedCurrency={sourceCurrency}
         currencyOptions={currencyOptions}
         onCurrencyChange={(sourceCurrency) => setSourceCurrency(sourceCurrency)}
+        
       />
       <InputBox
         label={"To"}
@@ -41,7 +42,10 @@ function App() {
           setDestinationCurrency(destinationCurrency)
         }
       />
-    </>
+      <button type="submit" className="bg-blue-600 text-white p-4 w-full rounded-xl hover:cursor-pointer text-xl">
+        Convert {sourceCurrency.toUpperCase()} to {destinationCurrency.toUpperCase()}
+      </button>
+    </form>
   );
 }
 
