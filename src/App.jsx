@@ -10,8 +10,8 @@ function App() {
   const [currencyOptions, setCurrencyOptions] = useState([]);
   const currencyConversionInfo = useCurrencyConversionInfo(sourceCurrency);
 
-  console.log(sourceCurrency)
-  console.log(currencyConversionInfo)
+  console.log(sourceCurrency);
+  console.log(currencyConversionInfo);
   useEffect(() => {
     fetch(
       `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json`,
@@ -23,7 +23,10 @@ function App() {
   }, []);
 
   return (
-    <form className="m-4 max-w-11/12 md:max-w-fit text-lg md:m-5" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className="m-4 max-w-11/12 text-lg md:m-5 md:max-w-fit"
+      onSubmit={(e) => e.preventDefault()}
+    >
       <InputBox
         label={"From"}
         isInputDisabled={false}
@@ -32,7 +35,6 @@ function App() {
         selectedCurrency={sourceCurrency}
         currencyOptions={currencyOptions}
         onCurrencyChange={(sourceCurrency) => setSourceCurrency(sourceCurrency)}
-        
       />
       <InputBox
         label={"To"}
@@ -44,8 +46,17 @@ function App() {
           setDestinationCurrency(destinationCurrency)
         }
       />
-      <button type="submit" className="bg-blue-600 text-white p-4 w-full rounded-xl hover:cursor-pointer text-xl" onClick={() => setConvertedAmount(amount * currencyConversionInfo[destinationCurrency])}>
-        Convert {sourceCurrency.toUpperCase()} to {destinationCurrency.toUpperCase()}
+      <button
+        type="submit"
+        className="w-full rounded-xl bg-blue-600 p-4 text-xl text-white hover:cursor-pointer"
+        onClick={() =>
+          setConvertedAmount(
+            amount * currencyConversionInfo[destinationCurrency],
+          )
+        }
+      >
+        Convert {sourceCurrency.toUpperCase()} to{" "}
+        {destinationCurrency.toUpperCase()}
       </button>
     </form>
   );
