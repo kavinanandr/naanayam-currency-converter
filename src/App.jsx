@@ -10,8 +10,6 @@ function App() {
   const [currencyOptions, setCurrencyOptions] = useState([]);
   const currencyConversionInfo = useCurrencyConversionInfo(sourceCurrency);
 
-  console.log(sourceCurrency);
-  console.log(currencyConversionInfo);
   useEffect(() => {
     fetch(
       `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json`,
@@ -21,6 +19,13 @@ function App() {
         setCurrencyOptions(Object.keys(res));
       });
   }, []);
+
+  const swap = () => {
+    setAmount(convertedAmount);
+    setConvertedAmount(amount);
+    setSourceCurrency(destinationCurrency);
+    setDestinationCurrency(sourceCurrency);
+  };
 
   return (
     <form
@@ -36,6 +41,12 @@ function App() {
         currencyOptions={currencyOptions}
         onCurrencyChange={(sourceCurrency) => setSourceCurrency(sourceCurrency)}
       />
+      <button
+        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md border-2 border-white bg-blue-600 px-2 py-0.5 text-white"
+        onClick={swap}
+      >
+        swap
+      </button>
       <InputBox
         label={"To"}
         isInputDisabled={true}
