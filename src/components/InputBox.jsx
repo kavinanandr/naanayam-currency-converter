@@ -6,7 +6,7 @@ function InputBox({
   amount,
   onAmountChange,
   selectedCurrency,
-  CurrencyOptions = [],
+  currencyOptions = [],
   onCurrencyChange,
 }) {
   const id = useId();
@@ -36,7 +36,7 @@ function InputBox({
           value={selectedCurrency}
           onChange={(e) => onCurrencyChange && onCurrencyChange(e.target.value)}
         >
-          {CurrencyOptions.map((currency) => (
+          {currencyOptions.map((currency) => (
             <option key={currency}>{currency}</option>
           ))}
         </select>

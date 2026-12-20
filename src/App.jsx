@@ -3,7 +3,9 @@ import InputBox from "./components/InputBox";
 
 function App() {
   const [amount, setAmount] = useState(0);
-  const [selectedCurrency, setSelectedCurrency] = useState("eur");
+  const [convertedAmount, setConvertedAmout] = useState(0);
+  const [sourceCurrency, setSourceCurrency] = useState("eur");
+  const [destinationCurrency, setDestinationCurrency] = useState("inr");
   const [currencyOptions, setCurrencyOptions] = useState([]);
 
   useEffect(() => {
@@ -19,17 +21,27 @@ function App() {
   console.log(currencyOptions);
 
   return (
-    <InputBox
-      label={"From"}
-      isInputDisabled={false}
-      amount={amount}
-      onAmountChange={(amount) => setAmount(amount)}
-      selectedCurrency={selectedCurrency}
-      CurrencyOptions={currencyOptions}
-      onCurrencyChange={(selectedCurrency) =>
-        setSelectedCurrency(selectedCurrency)
-      }
-    />
+    <>
+      <InputBox
+        label={"From"}
+        isInputDisabled={false}
+        amount={amount}
+        onAmountChange={(amount) => setAmount(amount)}
+        selectedCurrency={sourceCurrency}
+        currencyOptions={currencyOptions}
+        onCurrencyChange={(sourceCurrency) => setSourceCurrency(sourceCurrency)}
+      />
+      <InputBox
+        label={"To"}
+        isInputDisabled={true}
+        amount={convertedAmount}
+        selectedCurrency={destinationCurrency}
+        currencyOptions={currencyOptions}
+        onCurrencyChange={(destinationCurrency) =>
+          setDestinationCurrency(destinationCurrency)
+        }
+      />
+    </>
   );
 }
 
