@@ -33,7 +33,7 @@ function InputBox({
           Currency Type
         </label>
         <select
-          htmlFor="currency-type"
+          id="currency-type"
           value={selectedCurrency}
           onChange={(e) => onCurrencyChange && onCurrencyChange(e.target.value)}
           className="rounded-l bg-gray-100 p-1 outline-0 hover:cursor-pointer"
