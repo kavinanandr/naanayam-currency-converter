@@ -42,7 +42,7 @@ function App() {
         onCurrencyChange={(sourceCurrency) => setSourceCurrency(sourceCurrency)}
       />
       <button
-        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md border-2 border-white bg-blue-600 px-2 py-0.5 text-white"
+        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md border-2 border-white bg-blue-600 px-2 py-0.5 text-white hover:cursor-pointer hover:brightness-125"
         onClick={swap}
       >
         swap
@@ -59,7 +59,7 @@ function App() {
       />
       <button
         type="submit"
-        className="w-full rounded-xl bg-blue-600 p-4 text-xl text-white hover:cursor-pointer"
+        className="w-full rounded-xl bg-blue-600 p-4 text-xl text-white hover:cursor-pointer hover:brightness-125"
         onClick={() =>
           setConvertedAmount(
             amount * currencyConversionInfo[destinationCurrency],
