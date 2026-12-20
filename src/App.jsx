@@ -21,7 +21,7 @@ function App() {
   console.log(currencyOptions);
 
   return (
-    <form className="m-4 max-w-11/12 text-lg">
+    <form className="m-4 max-w-11/12 md:max-w-fit text-lg md:m-5">
       <InputBox
         label={"From"}
         isInputDisabled={false}
