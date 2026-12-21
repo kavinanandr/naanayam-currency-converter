@@ -120,8 +120,9 @@ naanayam-currency-converter/
 ├── index.html
 ├── package.json
 ├── package-lock.json
-├── vite.config.js
-└── README.md
+├── README.md
+├── vercel.json
+└── vite.config.js
 ```
 
 ### Directory and File Description
@@ -140,6 +141,7 @@ naanayam-currency-converter/
 | `vite.config.js` | Vite configuration. |
 | `eslint.config.js` | ESLint configuration. |
 | `.prettierrc.json` | Prettier formatting configuration. |
+| `vercel.json`	| Contains Vercel deployment and routing configuration. |
 
 ---
 
